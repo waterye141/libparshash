@@ -1,9 +1,16 @@
 #ifndef HASH_TABLE_H
 #define HASH_TABLE_H
 
-#include <math.h>
 #include <stdlib.h>
 #include <string.h>
+
+#ifndef HASH_PRIME_1
+#define HASH_PRIME_1 131
+#endif
+
+#ifndef HASH_PRIME_2
+#define HASH_PRIME_2 163
+#endif
 
 typedef struct item {
   char *key;
@@ -16,8 +23,8 @@ typedef struct table {
   t_item **items;
 } HashTable;
 
-HashTable *CreateHashTable();
-void ClearTable(HashTable *ht);
-int Hash(const char *s, const int a, const int m);
+HashTable *create_hash_table(void);
+void clear_table(HashTable *ht);
+int ht_hash(const char *s, const int a, const int m);
 
 #endif // HASH_TABLE_H
