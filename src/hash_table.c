@@ -1,5 +1,4 @@
 #include "hash_table.h"
-#include <stdlib.h>
 
 t_item *create_hash_item(const char *k, const char *v) {
   t_item *node = malloc(sizeof(t_item));
@@ -43,4 +42,10 @@ int ht_hash(const char *s, const int a, const int m) {
     hash = hash % m;
   }
   return (int)hash;
+}
+
+int handle_collision(const char *s, const int num_buckets, const int attempt) {
+  const int hash_a = ht_hash(s, HASH_PRIME_1, num_buckets);
+  const int hash_b = ht_hash(s, HASH_PRIME_2, num_buckets);
+  return ((hash_a + (attempt * (hash_b + 1))) % num_buckets);
 }
